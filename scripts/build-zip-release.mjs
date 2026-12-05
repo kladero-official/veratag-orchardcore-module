@@ -1,0 +1,14 @@
+import { readFileSync, cpSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { run,npm } from './process.mjs';
+import { assertPackagedDocuments, canonicalPackage, writeZip } from './package-module.mjs';
+const root=process.cwd(), p=JSON.parse(readFileSync('package.json','utf8')), project='src/dotnet/Kladero.VeraTag.OrchardCore/Kladero.VeraTag.OrchardCore.csproj', moduleDir=path.dirname(project);
+if(!/^\d+\.\d+\.\d+$/.test(p.version)||p.name!=='veratag-orchardcore-module')throw new Error('Invalid release identity');
+const target=path.resolve('dist',`${p.name}-${p.version}.zip`);rmSync(target,{force:true});
+npm(['run','build:ui'],{env:{...process.env,VERATAG_BUILD_MODE:'production'}});
+const web=path.join(moduleDir,'wwwroot');rmSync(web,{recursive:true,force:true});cpSync('assets',web,{recursive:true});cpSync(path.join(moduleDir,'HostAssets'),path.join(web,'host'),{recursive:true});
+run('dotnet',['restore',project,'--locked-mode']);
+const packageDir=path.resolve('dist','.packages');rmSync(packageDir,{recursive:true,force:true});mkdirSync(packageDir,{recursive:true});
+run('dotnet',['pack',project,'--no-restore','-c','Release','-o',packageDir,`-p:Version=${p.version}`,`-p:PackageVersion=${p.version}`,`-p:PathMap=${root}=/_/`,`-p:IncludeManualAssets=${existsSync('package-assets')}`,`-p:ManualAssetDirectory=${path.join(root,'package-assets')}`]);
+const pkg=`Kladero.VeraTag.OrchardCore.${p.version}.nupkg`;if(!existsSync(path.join(packageDir,pkg)))throw new Error(`Missing ${pkg}`);canonicalPackage(path.join(packageDir,pkg));assertPackagedDocuments(path.join(packageDir,pkg),root);
+const entries=new Map([[`artifacts/${pkg}`,readFileSync(path.join(packageDir,pkg))],...['LICENSE','TRADEMARKS.md','THIRD_PARTY_NOTICES.txt'].map(name=>[name,readFileSync(name)])]);writeZip(target,entries);

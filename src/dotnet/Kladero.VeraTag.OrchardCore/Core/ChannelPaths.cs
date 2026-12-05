@@ -1,0 +1,3 @@
+namespace Kladero.VeraTag.OrchardCore.Core;
+
+public sealed record ChannelPaths(string ChannelDashboardPath, string ChannelDisclosureConfigurationsPath, string ChannelDisclosureTextTemplatesPath, string ChannelDisclosurePlacementsPath, string ChannelContentManagementPath, string ChannelSettingsPath);

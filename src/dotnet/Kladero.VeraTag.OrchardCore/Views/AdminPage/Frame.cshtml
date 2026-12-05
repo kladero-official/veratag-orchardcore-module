@@ -1,0 +1,18 @@
+@model Kladero.VeraTag.OrchardCore.Admin.AdminFrame
+@using Kladero.VeraTag.OrchardCore.Core
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="@Model.Config.UserLanguage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base target="_top" />
+  <title>vera[tag] | Kladero</title>
+  <link rel="stylesheet" href="@(Model.Config.AssetBaseUrl + "admin/veratag-admin-ui.css")" />
+</head>
+<body>
+  <div id="veratag-admin-root"></div>
+  <script nonce="@Model.Nonce">window.veratagAdminConfig = @Html.Raw(WireJson.Text(Model.Config));</script>
+  <script type="module" src="@(Model.Config.AssetBaseUrl + "admin/veratag-admin-ui.js")"></script>
+</body>
+</html>

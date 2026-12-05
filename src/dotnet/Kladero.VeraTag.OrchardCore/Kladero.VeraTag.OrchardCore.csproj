@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <AssemblyName>Kladero.VeraTag.OrchardCore</AssemblyName>
+    <RootNamespace>Kladero.VeraTag.OrchardCore</RootNamespace>
+    <PackageId>Kladero.VeraTag.OrchardCore</PackageId>
+    <Title>vera[tag] for Orchard Core</Title>
+    <Description>Synchronize and deliver language-aware AI content disclosures on qualifying public pages.</Description>
+    <Authors>Kladero GmbH</Authors>
+    <PackageLicenseExpression>GPL-2.0-or-later</PackageLicenseExpression>
+    <PackageTags>orchard-core;module;veratag;kladero;disclosure;transparency</PackageTags>
+    <PackageProjectUrl>https://vera-tag.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/kladero/veratag-orchardcore-module</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IsPackable>true</IsPackable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="OrchardCore.Module.Targets" Version="[3.0.1]" />
+    <PackageReference Include="OrchardCore.Admin" Version="[3.0.1]" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../LICENSE;../../../TRADEMARKS.md;../../../THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(IncludeManualAssets)' == 'true'">
+    <ManualAssetDirectory Condition="'$(ManualAssetDirectory)' == ''">../../../development/documentation/nuget</ManualAssetDirectory>
+    <PackageReadmeFile>package-readme.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IncludeManualAssets)' == 'true'">
+    <None Include="$(ManualAssetDirectory)/package-readme.md" Pack="true" PackagePath="/" />
+    <None Include="$(ManualAssetDirectory)/icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

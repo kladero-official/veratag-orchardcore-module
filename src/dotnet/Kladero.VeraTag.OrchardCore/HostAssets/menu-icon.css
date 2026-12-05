@@ -1,0 +1,12 @@
+#ta-left-sidebar .icon .veratag-menu-mark {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  background: url('../logos/veratag/vera-tag-mark.svg') center / contain no-repeat;
+  vertical-align: middle;
+}
+
+html[data-bs-theme='dark'] #ta-left-sidebar .icon .veratag-menu-mark {
+  background-image: url('../logos/veratag/vera-tag-mark-white.svg');
+}

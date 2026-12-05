@@ -1,0 +1,45 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.cs]
+indent_size = 4
+
+# Analyzer rules that do not fit this package. Everything else in the "All" analysis mode stays an error.
+[*.cs]
+# Addresses are plain strings in the wire format the admin screens and the backend exchange.
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1055.severity = none
+dotnet_diagnostic.CA1056.severity = none
+# Closed "one of" types are modelled as nested records on purpose.
+dotnet_diagnostic.CA1034.severity = none
+# Names mirror the wire contract.
+dotnet_diagnostic.CA1720.severity = none
+# BCP 47 language tags, header names and hex digests are lower case by their own standards.
+dotnet_diagnostic.CA1308.severity = none
+# Nullable reference types are enabled and these public members are only called by the framework and this package.
+dotnet_diagnostic.CA1062.severity = none
+# Performance suggestions: injected services stay instance members, and logging here is rare.
+dotnet_diagnostic.CA1822.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1859.severity = none
+# The domain exception always carries a typed error, so the conventional exception shapes would be meaningless.
+dotnet_diagnostic.CA1032.severity = none
+dotnet_diagnostic.CA1710.severity = none
+# Type names mirror the wire contract even where a framework namespace or keyword uses the same word.
+dotnet_diagnostic.CA1724.severity = none
+dotnet_diagnostic.CA1716.severity = none
+# Request and response bodies are raw bytes handed from one internal step to the next.
+dotnet_diagnostic.CA1819.severity = none
+
+# Renderer paths are a validated name below a digest-only folder and are checked to stay inside the root;
+# the blocking Flush(true) is the deliberate write-through to disk before the atomic rename.
+[**/Frontend/RendererFileStore.cs]
+dotnet_diagnostic.CA3003.severity = none
+dotnet_diagnostic.CA1849.severity = none
