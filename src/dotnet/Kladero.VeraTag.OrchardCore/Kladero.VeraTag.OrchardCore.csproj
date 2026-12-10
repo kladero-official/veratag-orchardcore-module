@@ -8,6 +8,9 @@
     <Title>vera[tag] for Orchard Core</Title>
     <Description>Synchronizes AI content disclosures with the vera[tag] platform and serves language-aware disclosures on Orchard Core sites.</Description>
     <Authors>Kladero GmbH</Authors>
+    <Copyright>Copyright © 2026 Kladero GmbH</Copyright>
+    <PackageReadmeFile>package-readme.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>GPL-2.0-or-later</PackageLicenseExpression>
     <PackageTags>orchard-core;module;veratag;kladero;disclosure;transparency</PackageTags>
     <PackageProjectUrl>https://vera-tag.com</PackageProjectUrl>
@@ -30,12 +33,11 @@
   <ItemGroup>
     <None Include="../../../LICENSE;../../../TRADEMARKS.md;../../../THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
-  <PropertyGroup Condition="'$(IncludeManualAssets)' == 'true'">
+  <!-- The public release source keeps the NuGet listing in package-assets/ and passes that directory in. -->
+  <PropertyGroup>
     <ManualAssetDirectory Condition="'$(ManualAssetDirectory)' == ''">../../../development/documentation/nuget</ManualAssetDirectory>
-    <PackageReadmeFile>package-readme.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
   </PropertyGroup>
-  <ItemGroup Condition="'$(IncludeManualAssets)' == 'true'">
+  <ItemGroup>
     <None Include="$(ManualAssetDirectory)/package-readme.md" Pack="true" PackagePath="/" />
     <None Include="$(ManualAssetDirectory)/icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
