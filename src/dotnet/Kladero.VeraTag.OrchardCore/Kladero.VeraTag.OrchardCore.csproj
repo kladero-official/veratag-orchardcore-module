@@ -6,12 +6,12 @@
     <RootNamespace>Kladero.VeraTag.OrchardCore</RootNamespace>
     <PackageId>Kladero.VeraTag.OrchardCore</PackageId>
     <Title>vera[tag] for Orchard Core</Title>
-    <Description>Synchronize and deliver language-aware AI content disclosures on qualifying public pages.</Description>
+    <Description>Synchronizes AI content disclosures with the vera[tag] platform and serves language-aware disclosures on Orchard Core sites.</Description>
     <Authors>Kladero GmbH</Authors>
     <PackageLicenseExpression>GPL-2.0-or-later</PackageLicenseExpression>
     <PackageTags>orchard-core;module;veratag;kladero;disclosure;transparency</PackageTags>
     <PackageProjectUrl>https://vera-tag.com</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/kladero/veratag-orchardcore-module</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kladero-official/veratag-orchardcore-module</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <IsPackable>true</IsPackable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
